@@ -1,7 +1,8 @@
 # Groundtruth AI
 
-Cloud-based RAG evaluation and document intelligence platform.
+RAG retrieval and evaluation platform: PDF processing, dense and hybrid search,
+reranking, cited answers with a local LLM, Recall@K, MRR, nDCG and a CI gate.
 
-**Status:** Phase 1 (setup) only. No application features are implemented yet.
+See `START_HERE.md` (setup) and `GUIDE.md` (running every phase).
 
-Follow `START_HERE.md`.
+Limits: local single-user prototype, no login, no evaluation results yet.

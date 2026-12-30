@@ -1,0 +1,6 @@
+.venv
+.git
+.env
+data
+vector_store
+**/__pycache__

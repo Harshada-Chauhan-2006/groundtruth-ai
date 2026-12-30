@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - appdata:/app/data
+      - vectors:/app/vector_store
+      - models:/root/.cache/huggingface
+      - ./evaluation/datasets:/app/evaluation/datasets
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 10
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      API_URL: http://backend:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  appdata:
+  vectors:
+  models:
